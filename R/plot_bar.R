@@ -7,8 +7,9 @@
 #' @param x Vector of numerical values visualized on the plot.
 #' @param colour Color or vector of colors used to generate the gradient
 #'   of the bars.
-#' @param threshold Double for the minimum absolute value below which
-#'   the numerical labels are hidden on the plot.
+#' @param threshold Double value specifying the minimum count required
+#'   to display a label inside a bar. Counts less than or equal to this
+#'   threshold are hidden.
 #' @param sample_size Integer for the sample size used to calculate
 #'   the percentage labels. If `NULL`, the length of `x` is used.
 #' @param label_x Character specifying the type of labels displayed
