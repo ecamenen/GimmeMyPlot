@@ -399,15 +399,21 @@ plot_network_dyn <- function(
         )
 }
 
+
 #' Correlation tables
 #'
 #' Calculates the correlation between variables in a data.frame and filters
-#' according to a threshold.
+#' the results according to correlation and significance thresholds.
 #'
 #' @inheritParams GimmeMyStats::mcor_test
-#' @param cutoff Double for the correlation threshold.
+#' @param cutoff Double value defining the minimum absolute correlation
+#'  coefficient to retain.
+#' @param alpha Double significance threshold used to filter correlations
+#'  based on their p-values. Correlations with p-values greater than or equal
+#'  to `alpha` are set to zero. Defaults to `0.05`.
 #'
-#' @return List of data.frames containing correlation and p-value matrices.
+#' @return List of data.frames containing correlation (`r`) and p-value (`p`)
+#'  matrices.
 #'
 #' @examples
 #' library(magrittr)
@@ -423,7 +429,8 @@ plot_network_dyn <- function(
 #'     x,
 #'     method = "pearson",
 #'     method_adjust = "none",
-#'     cutoff = 0.7
+#'     cutoff = 0.7,
+#'     alpha = 0.01
 #' )
 #'
 #' @seealso
@@ -435,7 +442,8 @@ correlate <- function(
     y = NULL,
     method = "spearman",
     method_adjust = "BH",
-    cutoff = 0.75) {
+    cutoff = 0.75,
+    alpha = 0.05) {
     res <- mcor_test(
         x,
         y,
@@ -451,7 +459,7 @@ correlate <- function(
     r[abs(r) < cutoff] <- 0
     r[is.na(r)] <- 0
     p <- res$p.value
-    r[p >= 0.05] <- 0
+    r[p >= alpha] <- 0
     return(list(r = r, p = p))
 }
 
