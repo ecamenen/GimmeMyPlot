@@ -10,7 +10,7 @@
 #'
 #' @return A `Node` object containing:
 #'   \item{id}{Character or factor specifying node identifier/name.}
-#'   \item{size}{Numeric specifying node size based on connection count, optionally scaled.}
+#'   \item{size}{Integer specifying node size based on connection count, optionally scaled.}
 #'
 #' @examples
 #' # Create example adjacency matrix
@@ -59,8 +59,8 @@ Node <- function(x, cex = 12, scale = TRUE) {
 #'   \describe{
 #'     \item{from}{Character for source node identifier (column name)}.
 #'     \item{to}{Character for target node identifier (row name)}.
-#'     \item{weight}{Numeric for edge weight from matrix `x`}.
-#'     \item{p}{Numeric (optional) for secondary value from matrix `y`, if provided}.
+#'     \item{weight}{Double for edge weight from matrix `x`}.
+#'     \item{p}{Double (optional) for secondary value from matrix `y`, if provided}.
 #'     \item{label}{Character for rounded weight formatted to `digits` decimal places}.
 #'     \item{title}{Character. Same as `label`, for compatibility with visualization tools}.
 #'   }
