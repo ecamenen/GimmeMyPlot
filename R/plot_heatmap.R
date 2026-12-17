@@ -1,5 +1,5 @@
-
-#' Heatmap#'
+#' Heatmap
+#'
 #' Visualize numerical and categorical variables using a heatmap.
 #' Each row represents an observation and each column represents a variable.
 #' Numerical values are represented using a continuous color scale,
@@ -8,7 +8,7 @@
 #' @details
 #' Numerical variables can optionally be normalized before plotting.
 #' Z-score normalization centers and scales each variable, while min-max
-#' normalization rescales values to the [0, 1] range.
+#' normalization rescales values between zero and one.
 #'
 #' Categorical variables are automatically converted to factors.
 #' When numerical and categorical variables are mixed, the color scale

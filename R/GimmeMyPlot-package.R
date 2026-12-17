@@ -1,7 +1,7 @@
 #' @import dplyr fmsb forcats ggalluvial ggcorrplot ggforce ggplot2 ggpubr
 #' @import GimmeMyStats purrr RColorBrewer rlist stringi sf
 #' @import stringr tidyr visNetwork
-#' @importFrom grDevices colorRampPalette
+#' @importFrom grDevices colorRampPalette dev.off
 #' @importFrom graphics legend
 #' @importFrom igraph E E<- graph_from_data_frame plot.igraph V V<-
 #' @importFrom utils tail head
