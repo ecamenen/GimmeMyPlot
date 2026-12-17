@@ -13,25 +13,38 @@ theme_custom(
 )
 }
 \arguments{
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
 
-\item{cex_sub}{Double for the magnification factor for the main title
-relative to the default.}
+\item{cex_sub}{Double for the magnification of the subtitle.}
 
-\item{cex_axis}{Double for the magnification factor for the axis labels
-relative to the default.}
+\item{cex_axis}{Double for the magnification of the axis labels.}
 
-\item{lwd}{Double for the line width.}
+\item{lwd}{Double for the line width of the plot elements.}
 }
 \value{
-A ggplot2 theme object.
+A complete ggplot2 theme object.
 }
 \description{
-Provides a customizable theme for ggplot2 graphics with control over text sizes
-and line weights. This theme is designed to create consistent and publication-ready
-plots with easy parameter adjustments.
+A customizable ggplot2 theme with consistent typography and scalable elements
+for creating publication-quality plots. All font sizes and line widths
+can be adjusted proportionally using a single scaling factor (\code{cex}).
+}
+\examples{
+\dontrun{
+library(ggplot2)
+
+# Basic usage with default scaling
+p <- ggplot(mtcars, aes(x = mpg, y = wt)) +
+  geom_point(aes(color = factor(cyl))) +
+  labs(title = "Car Weight vs MPG",
+       subtitle = "By Number of Cylinders",
+       x = "Miles per Gallon",
+       y = "Weight (1000 lbs)") +
+  theme_custom()
+
+print(p)
+}
+
 }

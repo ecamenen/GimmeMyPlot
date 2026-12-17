@@ -15,7 +15,7 @@ plot_pie(
   cex_main = cex * 1.5,
   cex_label = cex * 1.25,
   sort = TRUE,
-  threshold = 5,
+  threshold = 0,
   hsize = 1.5,
   legend = TRUE,
   label = FALSE,
@@ -26,34 +26,36 @@ plot_pie(
   l = -1,
   r = -1,
   b = -1,
-  angle = 0
+  angle = 0,
+  format = TRUE
 )
 }
 \arguments{
-\item{x}{Vector of character values visualized on the plot.}
+\item{x}{Vector of character values of factor to be visualized.}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
-\item{width_text}{Integer for the maximum length of the text.}
+\item{width_text}{Integer for the maximum length of the subtitle text
+before wrapping.}
 
-\item{width_title}{Integer for the maximum length of the title.}
+\item{width_title}{Integer for the maximum length of the title
+before wrapping.}
 
-\item{colour}{Color or vector of colors for the categories.}
+\item{colour}{Color or vector of colors used to fill and outline
+the violin plots, boxplots and points.}
 
 \item{digits}{Integer for the number of decimals.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
 
-\item{cex_label}{Integer for the maximum length of the title.}
+\item{cex_label}{Integer for the maximum length of the title before wrapping.}
 
-\item{sort}{Logical or character vector. If \code{TRUE}, orders categories by frequency. If \code{FALSE}, orders by names. If a character vector, renames and orders categories accordingly.}
+\item{sort}{Logical or character vector. If \code{TRUE}, orders levels by frequency. If \code{FALSE}, orders by names. If a vector, renames and orders levels accordingly.}
 
-\item{threshold}{Double for the minimal percentage value before being
-hidden on the plot.}
+\item{threshold}{Double for the minimal value (percentage or raw value if percent is false)
+before being hidden on the plot.}
 
 \item{hsize}{Double for the size of the central hole in the pie chart
 (in [1, 2]).}
@@ -61,32 +63,40 @@ hidden on the plot.}
 \item{legend}{Boolean to toggle the display of the legend or a vector of
 character to rename the legend.}
 
-\item{label}{Boolean to toggle the display of the label.}
+\item{label}{Boolean to toggle the display of outlier labels.
+When enabled, observations identified as outliers are labeled
+using their row names.}
+
+\item{percent}{Boolean to toggle the display of the percentage of the
+elements.}
 
 \item{sample_size}{Integer for the sample size of the dataset to calculate
 percentages (if different from the length of the variable).}
 
-\item{collapse}{Logical specifying whether to merge categories with identical proportions.}
+\item{collapse}{Logical specifying whether to merge levels with identical proportions.}
 
 \item{t, r, b, l}{Dimensions of each margin. (To remember order, think trouble).}
 
 \item{angle}{Angle (in \eqn{[0, 360]})}
+
+\item{format}{Logical specifying whether to format level names if the input is a vector.}
 }
 \value{
 A ggplot object.
 }
 \description{
-Visualize the proportions of a categorical variable using a piechart
+Visualize the proportions of a categorical variable using a piechart.
 }
 \examples{
 library(magrittr)
 library(RColorBrewer)
 
-# Default parameters
-x <- c(rep("A", 5), rep("B", 4))
+# Example 1: Basic pie chart
+x <- c(rep("B", 4), rep("A", 5))
+x[4] <- NA
 plot_pie(x)
 
-# Advanced parameters
+# Example 2: Pic chart with labels and raw values
 plot_pie(
     x,
     label = TRUE,
@@ -94,29 +104,32 @@ plot_pie(
     sort = FALSE,
     percent = FALSE
 )
+# Example 3: Custom legend and sample size
 plot_pie(
     x,
-    sort = c("A", "B"),
-    legend = paste("Level", seq(2)),
+    sort = c("B", "A"),
+    legend = paste("Level", seq(3)),
     sample_size = 11,
-    threshold = 20
+    threshold = 30
 )
 
+set.seed(123)
 k <- 10
 n <- runif(k, 1, 10) \%>\% round()
 x <- paste("Level", seq(k)) \%>\%
     mapply(function(x, y) rep(x, y), ., n) \%>\%
     unlist()
+# Example 4: Multiple categories with color gradient
 plot_pie(
     x,
     title = "Some categorical variable",
-    width_text = 5,
+    width_text = 100,
     width_title = 20,
     colour = rev(brewer.pal(9, "Reds")),
     cex = 20,
     digits = 1,
     hsize = 1.5,
     collapse = TRUE,
-    b = 3
+    l = 1
 )
 }

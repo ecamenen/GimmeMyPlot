@@ -9,7 +9,8 @@ correlate(
   y = NULL,
   method = "spearman",
   method_adjust = "BH",
-  cutoff = 0.75
+  cutoff = 0.75,
+  alpha = 0.05
 )
 }
 \arguments{
@@ -21,14 +22,20 @@ correlate(
 
 \item{method_adjust}{Character specifying the p-value adjustment method.}
 
-\item{cutoff}{Double for the correlation threshold.}
+\item{cutoff}{Double value defining the minimum absolute correlation
+coefficient to retain.}
+
+\item{alpha}{Double significance threshold used to filter correlations
+based on their p-values. Correlations with p-values greater than or equal
+to \code{alpha} are set to zero. Defaults to \code{0.05}.}
 }
 \value{
-List of data.frames containing correlation and p-value matrices.
+List of data.frames containing correlation (\code{r}) and p-value (\code{p})
+matrices.
 }
 \description{
 Calculates the correlation between variables in a data.frame and filters
-according to a threshold.
+the results according to correlation and significance thresholds.
 }
 \examples{
 library(magrittr)
@@ -44,7 +51,8 @@ correlate(
     x,
     method = "pearson",
     method_adjust = "none",
-    cutoff = 0.7
+    cutoff = 0.7,
+    alpha = 0.01
 )
 
 }

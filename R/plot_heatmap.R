@@ -39,7 +39,7 @@
 #' @return A ggplot object.
 #'
 #' @examples
-#' library(tidyverse)
+#' library(dplyr)
 #' library(magrittr)
 #' set.seed(123)
 #'

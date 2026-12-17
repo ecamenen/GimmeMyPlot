@@ -9,36 +9,46 @@ plot_alluvial(
   width_label = 20,
   colour = palette_discrete(),
   cex = 1,
-  cex_axis = 17 * cex
+  cex_axis = 17 * cex,
+  sort = FALSE
 )
 }
 \arguments{
-\item{x}{Data.frame of multiple categorical variables.}
+\item{x}{Data.frame containing multiple categorical variables (factors or
+character vectors). Each column represents a categorical variable,
+and each row represents an observation.}
 
-\item{width_label}{Integer for the maximum length of the labels.}
+\item{width_label}{Integer for the maximum length of the group labels
+and associated descriptive statistics before wrapping.}
 
 \item{colour}{Color or vector of colors for the categories.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_axis}{Double for the magnification factor for the axis labels
-relative to the default.}
+\item{cex_axis}{Double for the magnification of the axis labels.}
+
+\item{sort}{Boolean indicating whether to sort the strata (bars) within each
+column alphabetically by category name. If \code{FALSE} (default),
+strata are displayed in the order they appear in the data}
 }
 \value{
-ggplot object.
+A ggplot object.
 }
 \description{
-Display how the frequency of observations are distributed along multiple
-categorical variables. The width of the links and the height of the bars
-are proportional to the the number of cases. Alluvial diagrams are a good
-alternative to multiple pie charts.
+Plot an alluvial diagram to visualize how observations flow across multiple
+categorical variables. Alluvial diagrams are an alternative to
+multiple pie charts or stacked bar charts, showing the distribution
+and transitions between categories across different dimensions. The width of
+the links (flows) and the height of the strata (bars) are proportional to the
+number of observations.
 }
 \examples{
 library(ggalluvial)
 library(magrittr)
 library(RColorBrewer)
 
+# Generate example data with three categorical variables
+set.seed(123)
 x <- lapply(seq(3), function(x) {
     runif(100, 1, 3) \%>\%
         round() \%>\%
@@ -46,17 +56,20 @@ x <- lapply(seq(3), function(x) {
 }) \%>\%
     as.data.frame() \%>\%
     set_colnames(paste("variable", LETTERS[seq(3)]))
+
+# Introduce some missing values for demonstration
 x[x == "a"] <- NA
 x[, 3][is.na(x[, 3])] <- "a"
 
-# Default parameters
+# Example 1: Basic alluvial diagram with default parameters
 plot_alluvial(x)
 
-# Advanced parameters
+# Example 2: Customized diagram with red color palette
 plot_alluvial(
     x,
     width_label = 5,
     colour = rev(brewer.pal(3, "Reds")),
     cex = 1.5
 )
+
 }

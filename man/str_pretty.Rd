@@ -2,22 +2,58 @@
 % Please edit documentation in R/utils.R
 \name{str_pretty}
 \alias{str_pretty}
-\title{Truncate a string to maximum width}
+\title{Pretty display with intelligent truncation}
 \usage{
 str_pretty(x, width = 20)
 }
 \arguments{
-\item{x}{String}
+\item{x}{Character vector of strings to format.}
 
-\item{width}{Maximum width of string.}
+\item{width}{Integer specifying the maximum width (in characters) for the truncated string.
+Must be at least as long as the first word in the string.}
 }
 \value{
-String
+A character vector of the same length as \code{x}, with each element
+formatted.
 }
 \description{
-Truncate a string to maximum width while ensuring that whole words are
-retained
+Creates aesthetically formatted strings by trimming, capitalizing, and
+intelligently truncating text to fit within a specified width while
+preserving readability. Adds ellipsis (...) when truncation occurs.
+}
+\details{
+This function applies a series of formatting steps to each string:
+\enumerate{
+\item \strong{Trim}: Remove extra whitespace.
+\item \strong{Capitalize}: Convert first letter to uppercase.
+\item \strong{Truncate}: Intelligently truncate to fit \code{width} using word boundaries
+\itemize{
+\item First attempts truncation using spaces as word separators
+\item If that fails, tries using hyphens as separators.
+}
+\item \strong{Ellipsis}: Adds "..." if the string was truncated.
+}
 }
 \examples{
-str_pretty("Hi there, I'm a sentence to format.")
+# Basic usage
+str_pretty("  hello world, this is a test  ", width = 20)
+# Returns: "Hello world, this..."
+
+# Multiple strings
+fruits <- c("  apple pie recipe  ", "banana split dessert", "cherry tart")
+str_pretty(fruits, width = 15)
+# Returns: c("Apple pie...", "Banana split...", "Cherry tart")
+
+# Exact fit (no ellipsis)
+str_pretty("Perfect fit", width = 11)  # Returns: "Perfect fit"
+
+# Edge cases
+str_pretty(NA, width = 10)             # Returns: "NA"
+str_pretty("   ", width = 10)          # Returns: ""
+
+}
+\seealso{
+\code{\link{to_title}} for first-letter capitalization,
+\code{\link{str_trunc1}} for width-based truncation,
+\code{\link{str_trunc0}} for truncation to a number of words.
 }

@@ -17,8 +17,8 @@ An \code{Edge} object containing:
 \describe{
 \item{from}{Character for source node identifier (column name)}.
 \item{to}{Character for target node identifier (row name)}.
-\item{weight}{Numeric for edge weight from matrix \code{x}}.
-\item{p}{Numeric (optional) for secondary value from matrix \code{y}, if provided}.
+\item{weight}{Double for edge weight from matrix \code{x}}.
+\item{p}{Double (optional) for secondary value from matrix \code{y}, if provided}.
 \item{label}{Character for rounded weight formatted to \code{digits} decimal places}.
 \item{title}{Character. Same as \code{label}, for compatibility with visualization tools}.
 }

@@ -2,20 +2,41 @@
 % Please edit documentation in R/utils.R
 \name{str_trunc0}
 \alias{str_trunc0}
-\title{Truncate a string to maximum number of words.}
+\title{Truncate to a number of words}
 \usage{
 str_trunc0(x, n = 5, sep = " ")
 }
 \arguments{
-\item{x}{String}
+\item{x}{A character string to format.}
 
-\item{n}{Maximum number of words.}
+\item{n}{Integer specifying the maximum number of words to keep.}
 
-\item{sep}{Character to separate the terms.}
+\item{sep}{Character to separate words in the string.}
 }
 \value{
-String
+A character string containing the first \code{n} words of the input,
+joined by \code{sep}. If the input has fewer than \code{n} words,
+returns the original string.
 }
 \description{
-Truncate a string to maximum number of words.
+Extracts the first \code{n} words from a string, separated by a specified
+delimiter.
+}
+\note{
+To count words in a string before truncating, you can use:
+\code{length(strsplit(trimws(x), sep)[[1]])}
+}
+\examples{
+# Basic usage
+str_trunc0("The quick brown fox jumps over the lazy dog", n = 4)
+# Returns: "The quick brown fox"
+
+# Different separators
+str_trunc0("apple,banana,cherry,date,elderberry", n = 3, sep = ",")
+# Returns: "apple,banana,cherry"
+
+}
+\seealso{
+\code{\link{str_trunc1}} for width-based truncation,
+\code{\link{str_pretty}} for pretty truncation.
 }

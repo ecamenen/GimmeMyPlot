@@ -2,13 +2,39 @@
 % Please edit documentation in R/utils.R
 \name{palette_discrete}
 \alias{palette_discrete}
-\title{Color palette}
+\title{Custom discrete color palette}
 \usage{
 palette_discrete()
 }
 \value{
-Color vector
+A character vector of 11 hexadecimal color codes representing
+distinct colors suitable for categorical data visualization.
 }
 \description{
-This is an wrapper for the function \code{\link[RColorBrewer:ColorBrewer]{RColorBrewer::brewer.pal()}}.
+Generates a visually distinct color palette for categorical/discrete data by
+combining multiple RColorBrewer palettes.
+}
+\examples{
+# Get the complete palette
+colors <- palette_discrete()
+print(colors)
+
+# Visualize the palette
+plot(1:11, rep(1, 11), pch = 15, cex = 5, col = colors,
+     xlab = "Color index", ylab = "", yaxt = "n",
+     main = "Discrete Color Palette")
+text(1:11, rep(1, 11), 1:11, col = "white", font = 2)
+
+# Use in ggplot2
+\dontrun{
+library(ggplot2)
+ggplot(iris, aes(x = Sepal.Length, y = Sepal.Width,
+                 color = Species)) +
+  geom_point(size = 3) +
+  scale_color_manual(values = palette_discrete()[1:3])
+}
+
+}
+\seealso{
+\code{\link[RColorBrewer]{brewer.pal}} for the source palettes.
 }

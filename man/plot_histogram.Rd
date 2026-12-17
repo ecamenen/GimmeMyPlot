@@ -24,33 +24,34 @@ plot_histogram(
 \arguments{
 \item{x}{Vector of numerical values visualized on the plot.}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
-\item{width_title}{Integer for the maximum length of the title.}
+\item{width_title}{Integer for the maximum length of the title
+before wrapping.}
 
 \item{color}{Color for the plot.}
 
-\item{color_title}{Color for the title.}
+\item{color_title}{Color of the plot title.}
 
 \item{color_stats}{Color for the median and quantile lines.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_axis}{Double for the magnification factor for the axis labels
-relative to the default.}
+\item{cex_axis}{Double for the magnification of the axis labels.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
 
-\item{cex_sub}{Double for the magnification factor for the main title
-relative to the default.}
+\item{cex_sub}{Double for the magnification of the subtitle.}
 
 \item{digits}{Integer for the number of decimals.}
 
-\item{subtitle}{Boolean to display the subtitle.}
+\item{subtitle}{Boolean or character to control the plot subtitle.
+If \code{FALSE}, the subtitle is automatically generated.
+If \code{TRUE}, statistical test results or descriptive statistics are
+displayed depending on the input and \code{test}.}
 
-\item{probs}{Double vector for the probabilities (in [0, 1]).}
+\item{probs}{Double vector specifying the quantiles used to determine
+the error bar limits (in [0, 1]).}
 
 \item{binwidth}{Double for the number of bins.}
 }
@@ -58,10 +59,11 @@ relative to the default.}
 A ggplot object.
 }
 \description{
-Visualize the distribution of single variable using histogram
+Visualize the distribution of single variable using histogram.
 }
 \examples{
 # Default parameters
+set.seed(123)
 x <- rnorm(100)
 plot_histogram(x)
 

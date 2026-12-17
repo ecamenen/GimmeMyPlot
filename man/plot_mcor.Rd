@@ -26,14 +26,13 @@ plot_mcor(
 
 \item{colour}{Color or vector of colors for the gradient of the bars.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{method}{Character for the test method ('pearson', 'kendall', or
-'spearman').}
+\item{method}{Character specifying the statistical test to perform.
+Possible values include \code{"anova"}, \code{"kruskal"}, \code{"wilcox"} and \code{"lmer"}.}
 
-\item{method_adjust}{Character for the multiple correction test among
-'BH', 'BY', 'bonferroni', 'fdr', 'hochberg', 'holm', 'hommel', 'none'.}
+\item{method_adjust}{Character specifying the method used to adjust
+p-values for multiple comparisons. See \code{p.adjust.methods}.}
 
 \item{mat}{Matrix of double for correlation coefficients (with column and
 row names).}
@@ -42,6 +41,11 @@ row names).}
 names).}
 
 \item{digits}{Integer for the number of decimals.}
+
+\item{cutoff}{Double value defining the minimum absolute correlation
+coefficient to retain.}
+
+\item{...}{Additional parameters for \link[ggcorrplot:ggcorrplot]{ggcorrplot::ggcorrplot}.}
 }
 \value{
 A ggplot object.

@@ -2,16 +2,38 @@
 % Please edit documentation in R/utils.R
 \name{palette_continuous}
 \alias{palette_continuous}
-\title{Color palette}
+\title{Custom continuous color palette}
 \usage{
-palette_continuous(x, gray = TRUE)
+palette_continuous(gray = TRUE)
 }
 \arguments{
-\item{x}{Integer for the length of the palette}
+\item{gray}{Boolean indicating whether to include gray tones at the end of
+the palette.}
 }
 \value{
-Color vector
+A colorRampPalette object.
 }
 \description{
-This is an wrapper for the function \code{\link[RColorBrewer:ColorBrewer]{RColorBrewer::brewer.pal()}}.
+Generates a continuous color palette combining multiple RColorBrewer
+palettes.
+}
+\examples{
+# Create a palette with gray tones
+pal_with_gray <- palette_continuous(gray = TRUE)
+plot(1:100, col = pal_with_gray(100), pch = 16, cex = 2)
+
+# Create a palette without gray tones
+pal_no_gray <- palette_continuous(gray = FALSE)
+image(volcano, col = pal_no_gray(50))
+
+# Direct usage in ggplot2
+library(ggplot2)
+ggplot(data.frame(x = rnorm(1000), y = rnorm(1000))) +
+  geom_point(aes(x = x, y = y, color = x + y)) +
+  scale_color_gradientn(colors = palette_continuous()(100))
+
+}
+\seealso{
+\code{\link[RColorBrewer]{brewer.pal}} for the source palettes,
+\code{\link[grDevices]{colorRampPalette}} for gradient generation
 }

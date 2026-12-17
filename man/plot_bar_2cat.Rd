@@ -10,6 +10,7 @@ plot_bar_2cat(
   width_text = 30,
   width_title = 10,
   width_legend = 10,
+  width_legend_text = 20,
   colour = NULL,
   colour_text = "white",
   cex = 1,
@@ -35,44 +36,68 @@ plot_bar_2cat(
 table and the names are considered as categories; otherwise, the levels of
 the factor or the characters are used.}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
-\item{width_text}{Integer for the maximum length of the text.}
+\item{width_text}{Integer for the maximum length of the text before wrapping.}
 
-\item{width_title}{Integer for the maximum length of the title.}
+\item{width_title}{Integer for the maximum length of the title
+before wrapping.}
 
-\item{width_legend}{Integer for the maximum length of the legend.}
+\item{width_legend}{Integer for the maximum length of the legend before wrapping.}
 
-\item{colour}{Color or vector of colors for the violin and boxplot.}
+\item{width_legend_text}{Integer for the maximum length of the legend
+labels before wrapping.}
 
-\item{colour_text}{Color of the text.}
+\item{colour}{Vector of colors used to fill the categories of the first
+variable.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{colour_text}{Color of the text labels inside bars.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_sub}{Double for the magnification factor for the main title
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
 
-\item{cex_axis}{Double for the magnification factor for the axis labels
-relative to the default.}
+\item{cex_sub}{Double for the magnification of the subtitle.}
+
+\item{cex_axis}{Double for the magnification of the axis labels.}
 
 \item{method}{Character specifying the statistical test: \code{chisq} for chi-squared
 or \code{fisher} for Fisher's exact test.}
 
 \item{method_adjust}{Character specifying the p-value adjustment method.}
 
-\item{threshold}{Double for the minimal percentage value before being
-hidden on the plot.}
+\item{sort}{Boolean or character vector specifying the order of the
+categories of the second variable. If \code{TRUE}, categories are sorted
+alphabetically. If \code{FALSE}, their original order is preserved.
+Alternatively, a character vector can be supplied to specify
+a custom order.}
 
-\item{ratio}{Double for scaling the Y-axis.}
+\item{threshold}{Double for the minimal value (percentage or raw value if percent is false)
+before being hidden on the plot.}
+
+\item{threshold_pct}{Double value specifying the minimum percentage
+required to display the percentage alongside the count.
+Percentages less than or equal to this threshold are hidden,
+while the corresponding count remains visible.}
+
+\item{ratio}{Double for the vertical space allocated to the
+plot relative to its labels.}
+
+\item{stats}{Boolean to toggle the display of statistical results.
+If enabled, statistical tests are performed using \code{post_hoc_chi2()}
+and significant comparisons are displayed on the plot.}
+
+\item{legend}{Character vector specifying the order of the categories
+of the first variable in the legend. If \code{NULL}, the default factor
+order is used.}
 
 \item{count}{Logical specifying if \code{x} is a contingency table.}
 
-\item{digits}{Integer specifying the number of decimal places for the test
-statistic.}
+\item{pct}{Boolean to toggle the display of percentages alongside
+counts inside the bars. If \code{FALSE}, only counts are displayed.}
+
+\item{digits}{Integer specifying the number of decimal places used
+to format percentages.}
 
 \item{...}{Additional arguments passed to \code{chisq.test} or \code{fisher.test}.}
 }

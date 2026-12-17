@@ -2,24 +2,45 @@
 % Please edit documentation in R/utils.R
 \name{str_trunc1}
 \alias{str_trunc1}
-\title{Truncate a string to maximum width}
+\title{Truncate to a maximum width}
 \usage{
 str_trunc1(x, width = 20, sep = " ")
 }
 \arguments{
-\item{x}{String}
+\item{x}{A character string to format.}
 
-\item{width}{Maximum width of string.}
+\item{width}{Integer specifying the maximum width (in characters) for the truncated string.
+Must be at least as long as the first word in the string.}
 
-\item{sep}{Character to separate the terms.}
+\item{sep}{Character used to separate words in the string.}
 }
 \value{
-String
+A character vector of the same length as \code{x}, with each element
+formatted.
 }
 \description{
-Truncate a string to maximum width while ensuring that whole words are
-retained
+Truncates a string to a maximum width while attempting to preserve complete
+words. The function intelligently breaks the string at word boundaries
+(specified by \code{sep}) to create a truncated version that doesn't exceed
+the desired width.
 }
 \examples{
-str_pretty("Hi there, I'm a sentence to format.")
+# Basic truncation
+str_trunc1("The quick brown fox jumps over the lazy dog", width = 20)
+# Returns: "The quick brown fox"
+
+# With different separator
+str_trunc1("apple,banana,cherry,date,elderberry", width = 15, sep = ",")
+# Returns: "apple,banana,cherry"
+
+# Edge cases
+str_trunc1("Short", width = 10)  # Returns: "Short" (no truncation needed)
+
+# NA handling
+str_trunc1(NA, width = 10)  # Returns: "NA"
+
+}
+\seealso{
+\code{\link{str_trunc0}} for truncation to a number of words,
+\code{\link{str_pretty}} for pretty truncation.
 }

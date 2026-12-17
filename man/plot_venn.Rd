@@ -22,22 +22,24 @@ plot_venn(
 )
 }
 \arguments{
-\item{x}{List (with names).}
+\item{x}{A named list where each element represents a set of items (character vectors).}
 
-\item{width_text}{Integer for the maximum length of the subtitle(s).}
+\item{width_text}{Integer for the maximum length of the subtitle text
+before wrapping.}
 
-\item{width_label}{Integer for the maximum length of the labels.}
+\item{width_label}{Integer for the maximum length of the labels before wrapping.}
 
-\item{colour}{Color or vector of colors for the violin and boxplot.}
+\item{colour}{Color or vector of colors used to fill and outline
+the violin plots, boxplots and points.}
 
-\item{color_gradient}{Vector of colors for the gradient of number of
-elements. If FALSE, hide the color.}
+\item{color_gradient}{Vector of colors for the fill gradient based on the number
+of elements in each region. If \code{FALSE}, the regions remain uncolored.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
+
+\item{cex_line}{Double for the  magnification width for the set boundaries.}
 
 \item{n_max}{Integer for the maximum number of element to show.
 After this threshold, only their statistics will be visible.}
@@ -45,27 +47,28 @@ After this threshold, only their statistics will be visible.}
 \item{vjust_label}{Double for the vertical justification of the labels
 (in [0, 1]).}
 
-\item{ratio}{Double for the width scale.}
+\item{ratio}{Double for the vertical space allocated to the
+plot relative to its labels.}
 
 \item{label}{Boolean to toggle the display of the labels.}
 
 \item{element}{Boolean to toggle the display of the elements.
 If disabled, only their statistics will be visible.}
 
-\item{percent}{Boolean to toggle the display of the percenatge of the
+\item{percent}{Boolean to toggle the display of the percentage of the
 elements.}
 }
 \value{
 A ggplot object.
 }
 \description{
-Visualize a venn diagram with the element of in each set and their
-intersection.
+Venn diagram
 }
 \examples{
 library(magrittr)
 library(RColorBrewer)
 
+set.seed(123)
 x <- lapply(
     seq(3),
     function(x) {

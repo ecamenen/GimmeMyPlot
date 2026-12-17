@@ -26,7 +26,8 @@ plot_cor_network(
 \arguments{
 \item{x}{Data.frame with column and row names.}
 
-\item{width_text}{Integer for the maximum length of the text.}
+\item{width_text}{Integer for the maximum length of the subtitle text
+before wrapping.}
 
 \item{colour_edge}{Color vector of length 2 corresponding respectively to
 a positive or negative correlation.}
@@ -34,25 +35,29 @@ a positive or negative correlation.}
 \item{colour_node}{Color vector of length 2 corresponding respectively to
 background and node label.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
 \item{cex_node}{Double for the magnification factor for the node width
 relative to the default.}
 
 \item{method}{Character for the test method ('pearson' or 'spearman').}
 
-\item{method_adjust}{Character for the multiple correction test among
-'BH', 'BY', 'bonferroni', 'fdr', 'hochberg', 'holm', 'hommel', 'none'.}
+\item{method_adjust}{Character specifying the method used to adjust
+p-values for multiple comparisons. See \code{p.adjust.methods}.}
 
 \item{is_cor}{Boolean indicating whether \code{x} is a already a correlation object
 from \code{\link{correlate}}.}
 
-\item{cutoff}{Double for the correlation threshold.}
+\item{cutoff}{Double value defining the minimum absolute correlation
+coefficient to retain.}
 
 \item{digits}{Integer for the number of decimals.}
 
-\item{...}{Additional parameters in \link[visNetwork:visNodes]{visNetwork::visNodes}.}
+\item{dyn}{Boolean indicating whether to create an interactive plot
+(\code{TRUE}, using \code{\link{plot_network_dyn}}) or a static plot
+(\code{FALSE}, using \code{\link{plot_network}}).}
+
+\item{...}{Additional parameters for \link[visNetwork:visNodes]{visNetwork::visNodes}.}
 }
 \value{
 A visNetwork object.

@@ -18,7 +18,7 @@ the biggest node).}
 \value{
 A \code{Node} object containing:
 \item{id}{Character or factor specifying node identifier/name.}
-\item{size}{Numeric specifying node size based on connection count, optionally scaled.}
+\item{size}{Integer specifying node size based on connection count, optionally scaled.}
 }
 \description{
 Calculates node sizes based on their connectivity in a network graph.

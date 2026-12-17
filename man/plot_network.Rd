@@ -26,7 +26,7 @@ plot_network(
 \item{x}{Optional symmetric adjacency matrix with row and column names.
 If \code{edge} and \code{nodes} are provided, they take precedence.}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
 \item{color}{Character vector of length 2 specifying:
 \enumerate{
@@ -34,11 +34,9 @@ If \code{edge} and \code{nodes} are provided, they take precedence.}
 \item Text and edge label color
 }}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
 
 \item{cex_node}{Double for the magnification factor for the node width
 relative to the default.}
@@ -61,7 +59,7 @@ weights.}
 
 \item{digits}{Integer for the number of decimals.}
 
-\item{...}{Additional arguments (see  \code{\link[igraph]{plot.common}})}
+\item{...}{Additional arguments (see  \code{\link[igraph]{plot.common}}).}
 }
 \value{
 No return value, called for side effects.

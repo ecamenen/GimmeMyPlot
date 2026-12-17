@@ -2,19 +2,37 @@
 % Please edit documentation in R/utils.R
 \name{to_title}
 \alias{to_title}
-\title{Capitalize  only the first letter}
+\title{Capitalize only the first letter}
 \usage{
 to_title(x)
 }
 \arguments{
-\item{x}{String}
+\item{x}{A character vector or a single string.}
 }
 \value{
-String
+A character vector of the same length as \code{x}, where each element
+has its first letter capitalized.
 }
 \description{
-Capitalize  only the first letter
+Converts the first character of each string to uppercase and leaves all
+other characters unchanged.
+}
+\note{
+This function differs from \code{tools::toTitleCase()} which capitalizes the
+first letter of \emph{each} word. Use \code{to_title()} when you want only the
+first character of the entire string capitalized.
 }
 \examples{
-to_title("hi there, I'm a sentence to format.")
+# Basic usage
+to_title("hello world")
+# Returns: "Hello world"
+
+# Vectorized operation
+to_title(c("apple", "banana", "cherry"))
+# Returns: c("Apple", "Banana", "Cherry")
+
+# Edge cases
+to_title(c("", "a", "A", "123abc", NA, NULL))
+# Returns: c("", "A", "A", "123abc", NA, NULL)
+
 }

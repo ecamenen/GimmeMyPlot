@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_bar_mcat.R
 \name{plot_bar_mcat}
 \alias{plot_bar_mcat}
-\title{Barplot for categorical variables}
+\title{Barplot for a multiple categorical variable}
 \usage{
 plot_bar_mcat(
   x,
@@ -27,38 +27,39 @@ plot_bar_mcat(
 )
 }
 \arguments{
-\item{x}{Data.frame of character values visualized on the plot.}
+\item{x}{Vector of character values of factor to be visualized.}
 
 \item{sample_size}{Integer for the sample size of the dataset to calculate
 percentages (if different from the length of the variable).}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
-\item{width_text}{Integer for the maximum length of the text.}
+\item{width_text}{Integer for the maximum length of the subtitle text
+before wrapping.}
 
-\item{width_title}{Integer for the maximum length of the title.}
+\item{width_title}{Integer for the maximum length of the title
+before wrapping.}
 
-\item{colour_gradient}{Color or vector of colors for the categories.}
+\item{colour_gradient}{Color vector for the gradient fill bar.}
 
-\item{colour_text}{Color of the text.}
+\item{colour_text}{Color of the text labels inside bars.}
 
-\item{color_title}{Color for the title.}
+\item{color_title}{Color of the plot title.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
 \item{digits}{Integer for the number of decimals.}
 
-\item{threshold}{Double for the minimal percentage value before being
-hidden on the plot.}
+\item{threshold}{Double for the minimal value (percentage or raw value if percent is false)
+before being hidden on the plot.}
 
-\item{collapse}{Logical specifying whether to merge categories with identical proportions.}
+\item{collapse}{Logical specifying whether to merge levels with identical proportions.}
 
-\item{ratio}{Double for the width scale.}
+\item{ratio}{Double specifying the ratio for expanding the y-axis limit.}
 
-\item{n_collapse}{Integer for the maximum number of merged categories to show}
+\item{n_collapse}{Integer for the maximum number of merged levels to display Otherwise, their names will be abbreviated with '...'.}
 
-\item{n_max}{Integer for the maximum number of bars to show
+\item{n_max}{Integer for the maximum number of bars to display
 (prioritizing those with the largest value).}
 
 \item{hjust_title}{Double for the horizontal justification of the title.}
@@ -66,21 +67,31 @@ hidden on the plot.}
 \item{hjust_text}{Double for the horizontal justification of the text.}
 
 \item{vjust_text}{Double for the vertical justification of the text.}
+
+\item{inverse}{Boolean indicating whether to invert the display. When \code{TRUE}, shows frequencies instead of percentages in the bars, and percentages instead of frequencies near the bars.}
 }
 \value{
 A ggplot object.
 }
 \description{
-Visualize the proportions of multiple categorical variables using a
-barplot
+Plot the frequencies of a multinominal (multi-level) variable using a barplot.
 }
 \examples{
 library(magrittr)
 library(RColorBrewer)
 
 # Default parameters
-df <- sapply(seq(10), function(x) runif(10) \%>\% round()) \%>\% as.data.frame()
-colnames(df) <- paste("Level", seq(10))
+set.seed(123)
+k <- 10
+n <- runif(k, 1, 10) \%>\% round()
+x <- paste("Level", seq(k)) \%>\%
+  mapply(function(x, y) rep(x, y), ., n) \%>\%
+  unlist()
+plot_bar_mcat(x)
+
+# Using a different input format
+df <- table(seq_along(x), factor(x, levels = paste("Level", seq(k)))) \%>\%
+as.data.frame.matrix()
 plot_bar_mcat(df)
 
 # Advanced parameters

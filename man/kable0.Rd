@@ -18,6 +18,8 @@ are left-aligned. If \code{length(align) == 1L}, the string will be
 expanded to a vector of individual letters, e.g. \code{'clc'} becomes
 \code{c('c', 'l', 'c')}, unless the output format is LaTeX.}
 
+\item{color}{Color for the first column.}
+
 \item{...}{Other arguments (see Examples and References).}
 }
 \value{

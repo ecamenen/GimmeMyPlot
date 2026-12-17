@@ -22,9 +22,9 @@ plot_network_dyn(
 )
 }
 \arguments{
-\item{x}{Vector or data.frame of numerical values visualized on the plot.}
+\item{x}{Vector or data frame of numerical values to visualize.}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
 \item{color}{Character vector of length 2 specifying:
 \enumerate{
@@ -32,11 +32,9 @@ plot_network_dyn(
 \item Text and edge label color
 }}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
 
 \item{cex_node}{Double for the magnification factor for the node width
 relative to the default.}
@@ -52,12 +50,13 @@ relative to the default.}
 
 \item{edge}{\code{Edge} object containing network connection.}
 
-\item{label}{Boolean indicating whether to display edge labels showing connection
-weights.}
+\item{label}{Boolean to toggle the display of outlier labels.
+When enabled, observations identified as outliers are labeled
+using their row names.}
 
 \item{digits}{Integer for the number of decimals.}
 
-\item{...}{Additional arguments passed to \code{\link[visNetwork]{visNodes}}.}
+\item{...}{Additional parameters for \code{\link[visNetwork]{visNodes}}.}
 }
 \value{
 A visNetwork object.

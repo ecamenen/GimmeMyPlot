@@ -49,74 +49,137 @@ plot_violin(
 )
 }
 \arguments{
-\item{x}{Vector or data.frame of numerical values visualized on the plot.}
+\item{x}{Vector or data frame of numerical values to visualize.}
 
-\item{method}{Character for the test method ('anova', 'kruskal', or
-'wilcox').}
+\item{method}{Character specifying the statistical test to perform.
+Possible values include \code{"anova"}, \code{"kruskal"}, \code{"wilcox"} and \code{"lmer"}.}
 
-\item{method_adjust}{Character for the multiple correction test among
-'BH', 'BY', 'bonferroni', 'fdr', 'hochberg', 'holm', 'hommel', 'none'}
+\item{method_adjust}{Character specifying the method used to adjust
+p-values for multiple comparisons. See \code{p.adjust.methods}.}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
-\item{width_text}{Integer for the maximum length of the subtitle(s).}
+\item{width_text}{Integer for the maximum length of the subtitle text
+before wrapping.}
 
-\item{width_title}{Integer for the maximum length of the title.}
+\item{width_title}{Integer for the maximum length of the title
+before wrapping.}
 
-\item{colour}{Color or vector of colors for the violin and boxplot.}
+\item{width_label}{Integer for the maximum length of the group labels
+and associated descriptive statistics before wrapping.}
 
-\item{color_title}{Color for the title.}
+\item{colour}{Color or vector of colors used to fill and outline
+the violin plots, boxplots and points.}
 
-\item{pch_alpha}{Double for the transparency of the points (ranging from 0
-to 1 for maximum opacity).}
+\item{color_title}{Color of the plot title.}
 
-\item{pch_size}{Double for the magnification factor for the points relative
-to the default.}
+\item{color_subtitle}{Color of the plot subtitle.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{pch_alpha}{Double for the transparency of the sina points
+(ranging from 0 for full transparency to 1 for full opacity).}
 
-\item{cex_axis}{Double for the magnification factor for the axis labels
-relative to the default.}
+\item{pch_size}{Double for the size of the sina points.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_sub}{Double for the magnification factor for the main title
-relative to the default.}
+\item{cex_axis}{Double for the magnification of the axis labels.}
 
-\item{test}{Boolean to display the results of statistical tests.}
+\item{cex_main}{Double for the magnification of the main title.}
+
+\item{cex_sub}{Double for the magnification of the subtitle.}
+
+\item{test}{Boolean to toggle the display of statistical test results
+in the subtitle.}
 
 \item{digits}{Integer for the number of decimals.}
 
-\item{alpha}{Double for the transparency of the violin plot (ranging from 0
-to 1 for maximum opacity).}
+\item{alpha}{Double for the transparency of the boxplots
+(ranging from 0 for full transparency to 1 for full opacity).}
 
-\item{coef}{Double to multiply the quantiles by.}
+\item{coef}{Double used to multiply the interquartile range when
+determining the whisker limits.}
 
-\item{hjust}{Double for the horizontal justification (in [0, 1]).}
+\item{hjust}{Double for the horizontal justification of the plot title
+(in [0, 1]).}
 
-\item{lwd}{Double for the line width.}
+\item{lwd}{Double for the line width of the plot elements.}
 
-\item{probs}{Double vector for the probabilities (in [0, 1]).}
+\item{probs}{Double vector specifying the quantiles used to determine
+the error bar limits (in [0, 1]).}
 
-\item{subtitle}{Boolean to display the subtitle.}
+\item{subtitle}{Boolean or character to control the plot subtitle.
+If \code{FALSE}, the subtitle is automatically generated.
+If \code{TRUE}, statistical test results or descriptive statistics are
+displayed depending on the input and \code{test}.}
 
-\item{ylab}{Character for the title of the Y-axis.}
+\item{ylab}{Character for the title of the Y-axis.
+If \code{NULL}, the default axis title is used.}
 
-\item{pch_colour}{Color for the sina points.}
+\item{ratio}{Double for the vertical space allocated to the
+plot relative to its labels.}
+
+\item{ratio_labs}{Double for the additional left margin
+reserved for group labels and descriptive statistics.}
+
+\item{display_log}{Boolean to toggle the logarithmic transformation
+of the Y-axis.}
+
+\item{log_power}{Double for the base of the logarithmic
+transformation. Values greater than 1 are used as the logarithm base.
+Otherwise, the natural logarithm is used.}
+
+\item{label}{Boolean to toggle the display of outlier labels.
+When enabled, observations identified as outliers are labeled
+using their row names.}
+
+\item{breaks}{Double vector specifying the positions of the Y-axis
+breaks. If \code{NULL}, breaks are automatically generated.}
+
+\item{group_ref}{Character specifying a reference group used to filter
+the post-hoc comparisons. Only comparisons involving this group
+are displayed.}
+
+\item{label_post_hoc}{Character specifying the column used to label
+the post-hoc comparisons. Defaults to \code{"p.adj.signif"}.}
+
+\item{violin}{Boolean to toggle the display of violin plots.}
+
+\item{alpha_error}{Double for the transparency of the error bars.}
+
+\item{stats}{Boolean to toggle the display of descriptive statistics
+alongside the group labels.}
+
+\item{max.overlaps}{Integer specifying the maximum number of overlapping
+outlier labels allowed before suppressing additional labels.}
+
+\item{force}{Double for the repulsion force between outlier labels.}
+
+\item{func_label}{Function used to format the Y-axis labels.
+Defaults to \code{format_labels}.}
+
+\item{paired}{Boolean to indicate whether the statistical tests should
+account for paired observations.}
+
+\item{...}{Additional arguments passed to the statistical and
+outlier-identification functions.}
 }
 \value{
 A ggplot object.
 }
 \description{
-Visualize the distribution of single or multiple variables using violin
-plots, boxplots, and sina plots
+Visualize the distribution of one or multiple numerical variables using
+violin plots, boxplots and sina plots. Statistical tests and post-hoc
+comparisons can optionally be displayed.
+}
+\details{
+When a data frame with multiple columns is provided, each column
+represents a separate group.
 }
 \examples{
 library(RColorBrewer)
 
 # Default parameters
+set.seed(123)
 x <- runif(10)
 plot_violin(x)
 
@@ -136,7 +199,7 @@ plot_violin(
     cex = 1.2,
     pch_size = 3,
     width_text = 5,
-    pch_colour = "gray30",
+    width_label = 10,
     pch_alpha = 0.5,
     width_title = 30,
     lwd = 1.25,

@@ -28,24 +28,22 @@ plot_radar(
 containing variables in columns and samples in rows (with named columns
 and rows).}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
-\item{width_text}{Integer for the maximum length of the labels.}
+\item{width_text}{Integer for the maximum length of the labels before wrapping.}
 
-\item{width_title}{Integer for the maximum length of the title.}
+\item{width_title}{Integer for the maximum length of the title
+before wrapping.}
 
 \item{colour}{Color or vector of colors for the samples.}
 
 \item{cex}{Double for the size of the labels.}
 
-\item{cex_axis}{Double for the magnification factor for the axis labels
-relative to the default.}
+\item{cex_axis}{Double for the magnification of the axis labels.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
 
-\item{cex_sub}{Double for the magnification factor for the main title
-relative to the default.}
+\item{cex_sub}{Double for the magnification of the subtitle.}
 
 \item{digits}{Integer for the number of digits to be displayed.}
 
@@ -59,12 +57,12 @@ relative to the default.}
 
 \item{legend_position}{Character for the position of the legend among
 'bottomright', 'bottom', 'bottomleft', 'left', 'topleft', 'top', 'topright',
-'right' and 'center'}
+'right' and 'center'.}
 
 \item{...}{Additional parameters for \code{\link[graphics:legend]{graphics::legend ()}}.}
 }
 \value{
-NULL (launch a basic plot)
+NULL (launch a basic plot).
 }
 \description{
 Display multivariate data in the form of a two-dimensional chart of three
@@ -77,16 +75,15 @@ This is a wrapper for the function \code{\link[fmsb:radarchart]{fmsb::radarchart
 \examples{
 library(magrittr)
 
-df <- sapply(
-    seq(2),
-    function(x) {
-        runif(10, 1, 100) \%>\%
-            set_names(paste("Variable", letters[seq(10)]))
-    }
-) \%>\% set_colnames(paste("Sample", LETTERS[seq(2)]))
+set.seed(123)
+df <- replicate(2, runif(10, 1, 100)) \%>\%
+t() \%>\%
+    as.data.frame() \%>\%
+    set_rownames(paste("Sample", LETTERS[1:2])) \%>\%
+    set_colnames(paste("Variable", letters[1:10]))
 
 # Default parameters
-plot_radar(df[, 1])
+plot_radar(df[1, ])
 
 # Advanced parameters
 plot_radar(

@@ -2,7 +2,7 @@
 % Please edit documentation in R/plot_cor.R
 \name{plot_cor}
 \alias{plot_cor}
-\title{export}
+\title{Correlation plot}
 \usage{
 plot_cor(
   x,
@@ -20,6 +20,69 @@ plot_cor(
   model = "lm"
 )
 }
+\arguments{
+\item{x}{Numeric vector, matrix or data frame containing the variables
+to plot. Must contain at least two columns when \code{y} is \code{NULL}.}
+
+\item{y}{Optional numeric vector, matrix or data frame containing the
+response variable. If it has multiple columns, only the first is used.}
+
+\item{method}{Character string specifying the correlation method used
+when plotting a single pair of variables. See \code{cor.test} for available
+methods. Defaults to \code{"spearman"}.}
+
+\item{color}{Color or vector of colors used for points and regression
+curves. In the multiple-variable case, one color is used per variable.}
+
+\item{alpha}{Double value controlling the transparency of points and
+regression confidence intervals. Defaults to \code{0.5}.}
+
+\item{cex}{Double multiplier controlling the size of plot text elements.}
+
+\item{pch_size}{Integer value specifying the size of the points.
+Defaults to \code{cex * 3}.}
+
+\item{xlab}{Character string specifying the x-axis label. If \code{NULL},
+the column name is used when available.}
+
+\item{ylab}{Character string specifying the y-axis label. If \code{NULL},
+the column name is used when available.}
+
+\item{legend}{Character string specifying the legend title in the
+multiple-variable case. Defaults to \code{"Legend"}.}
+
+\item{dec}{Integer specifying the number of decimal places used to
+display correlation coefficients and p-values.}
+
+\item{wrap}{Integer value specifying the maximum number of characters
+per line for axis labels.}
+
+\item{model}{Character string specifying the method used to fit the
+regression curves. Passed to \code{geom_smooth()} and \code{stat_smooth()}.
+Defaults to \code{"lm"}.}
+}
+\value{
+A ggplot object.
+}
 \description{
-export
+Visualize the relationship between numerical variables using scatter plots
+and fitted regression curves. Correlation coefficients, p-values and sample
+sizes are displayed on the plot.
+}
+\details{
+If \code{y} is \code{NULL}, the first two columns of \code{x} are used to create a
+scatter plot. If \code{x} contains more than two columns, only the first two
+are plotted.
+
+If \code{y} is provided, its first column is plotted against \code{x}.
+When \code{x} contains multiple columns, each column is plotted against \code{y},
+with a separate color and regression curve. Correlation statistics are
+calculated for each variable.
+
+The regression curves are fitted using the method specified by \code{model}.
+The correlation coefficient is calculated using the method specified
+by \code{method} in the single-pair case.
+}
+\seealso{
+\code{\link[stats]{cor.test}} for testing correlations between two variables.
 }

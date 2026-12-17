@@ -33,46 +33,78 @@ plot_bar(
 \arguments{
 \item{x}{Vector of numerical values visualized on the plot.}
 
-\item{title}{Character for the title.}
+\item{title}{Character for the plot title.}
 
-\item{width_text}{Integer for the maximum length of the subtitle(s).}
+\item{width_text}{Integer for the maximum length of the subtitle text
+before wrapping.}
 
-\item{width_title}{Integer for the maximum length of the title.}
+\item{width_title}{Integer for the maximum length of the title
+before wrapping.}
 
-\item{colour}{Color or vector of colors for the gradient of the bars.}
+\item{colour}{Color or vector of colors used to generate the gradient
+of the bars.}
 
-\item{color_title}{Color for the title.}
+\item{color_title}{Color of the plot title.}
 
-\item{colour_text}{Color of the text.}
+\item{colour_text}{Color of the text labels inside bars.}
 
-\item{cex}{Double for the magnification factor for the text relative to the
-default.}
+\item{cex}{Double for the magnification of the plot elements.}
 
-\item{cex_main}{Double for the magnification factor for the subtitles
-relative to the default.}
+\item{cex_main}{Double for the magnification of the main title.}
 
 \item{digits}{Integer for the number of decimals.}
 
-\item{n_max}{Integer for the maximum number of bars to show
+\item{n_max}{Integer for the maximum number of bars to display
 (prioritizing those with the largest value).}
 
-\item{ratio}{Double for the width scale.}
+\item{ratio}{Double for the vertical space allocated to the
+plot relative to its labels.}
 
-\item{threshold}{Double for the minimal percentage value before being
-hidden on the plot.}
+\item{threshold}{Double value specifying the minimum count required
+to display a label inside a bar. Counts less than or equal to this
+threshold are hidden.}
 
-\item{hjust_title}{Double for the horizontal justification of the title.}
+\item{hjust_title}{Double for the horizontal justification of the title
+(in [0, 1]).}
+
+\item{hjust_ratio}{Double controlling the horizontal justification
+of the labels displayed outside the bars.}
+
+\item{sample_size}{Integer for the sample size used to calculate
+the percentage labels. If \code{NULL}, the length of \code{x} is used.}
+
+\item{label_x}{Character specifying the type of labels displayed
+inside the bars. Possible values are \code{"percent"}, \code{"value"} or \code{"none"}.}
+
+\item{label_y}{Character specifying the type of labels displayed
+outside the bars. Possible values are \code{"percent"}, \code{"value"} or \code{"none"}.}
+
+\item{sort}{Character specifying the sorting order of the values.
+Possible values are \code{"asc"} and \code{"desc"}.}
+
+\item{error}{Double vector specifying the error margins displayed
+around each value.}
+
+\item{abs}{Boolean to toggle the use of absolute values for sorting.
+The original values are preserved in the plot.}
+
+\item{geom}{Character specifying the geometry used to display the values.
+Possible values are \code{"bar"} and \code{"point"}.}
+
+\item{nudge_x}{Double specifying the horizontal adjustment of the labels
+displayed outside the bars.}
 }
 \value{
 A ggplot object.
 }
 \description{
-Display each numerical value separately using a barplot
+Display each numerical value separately using a barplot.
 }
 \examples{
 library(magrittr)
 
 # Default parameters
+set.seed(123)
 x <- runif(10, 1, 10) \%>\%
     set_names(paste("Sample", LETTERS[seq(10)]))
 plot_bar(x)
