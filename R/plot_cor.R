@@ -1,3 +1,56 @@
+#' Correlation plot
+#'
+#' Visualize the relationship between numerical variables using scatter plots
+#' and fitted regression curves. Correlation coefficients, p-values and sample
+#' sizes are displayed on the plot.
+#'
+#' @details
+#' If `y` is `NULL`, the first two columns of `x` are used to create a
+#' scatter plot. If `x` contains more than two columns, only the first two
+#' are plotted.
+#'
+#' If `y` is provided, its first column is plotted against `x`.
+#' When `x` contains multiple columns, each column is plotted against `y`,
+#' with a separate color and regression curve. Correlation statistics are
+#' calculated for each variable.
+#'
+#' The regression curves are fitted using the method specified by `model`.
+#' The correlation coefficient is calculated using the method specified
+#' by `method` in the single-pair case.
+#'
+#' @param x Numeric vector, matrix or data frame containing the variables
+#'  to plot. Must contain at least two columns when `y` is `NULL`.
+#' @param y Optional numeric vector, matrix or data frame containing the
+#'  response variable. If it has multiple columns, only the first is used.
+#' @param method Character string specifying the correlation method used
+#'  when plotting a single pair of variables. See `cor.test` for available
+#'  methods. Defaults to `"spearman"`.
+#' @param color Color or vector of colors used for points and regression
+#'  curves. In the multiple-variable case, one color is used per variable.
+#' @param alpha Double value controlling the transparency of points and
+#'  regression confidence intervals. Defaults to `0.5`.
+#' @param cex Double multiplier controlling the size of plot text elements.
+#' @param pch_size Integer value specifying the size of the points.
+#'  Defaults to `cex * 3`.
+#' @param xlab Character string specifying the x-axis label. If `NULL`,
+#'  the column name is used when available.
+#' @param ylab Character string specifying the y-axis label. If `NULL`,
+#'  the column name is used when available.
+#' @param legend Character string specifying the legend title in the
+#'  multiple-variable case. Defaults to `"Legend"`.
+#' @param dec Integer specifying the number of decimal places used to
+#'  display correlation coefficients and p-values.
+#' @param wrap Integer value specifying the maximum number of characters
+#'  per line for axis labels.
+#' @param model Character string specifying the method used to fit the
+#'  regression curves. Passed to `geom_smooth()` and `stat_smooth()`.
+#'  Defaults to `"lm"`.
+#'
+#' @return A ggplot object.
+#'
+#' @seealso
+#' \code{\link[stats]{cor.test}} for testing correlations between two variables.
+#'
 #' @export
 plot_cor <- function(
         x,

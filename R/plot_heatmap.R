@@ -1,31 +1,76 @@
-# library(tidyverse)
-# library(magrittr)
-# set.seed(123)
-# Numerical variables
-# df <- replicate(5, runif(10, 1, 100)) %>%
-#     t() %>%
-#     as.data.frame() %>%
-#     set_rownames(paste("Sample", LETTERS[1:5])) %>%
-#     set_colnames(paste("Variable", letters[1:10]))
-# plot_heatmap(df)
-# Categorial variables
-# df <- replicate(5, sample(c("Yes", "No"), 10, replace = TRUE)) %>%
-#     t() %>%
-#     as.data.frame() %>%
-#     set_rownames(paste("Sample", LETTERS[1:5])) %>%
-#     set_colnames(paste("Variable", letters[1:10])) %>%
-#     mutate(across(everything(), as.factor))
-# plot_heatmap(df)
-# Mixed categorical variables
-# df <- cbind(
-#     replicate(3, sample(c("Yes", "No"), 5, replace = TRUE)),
-#     replicate(2, sample(c("Level A", "Level B", "Level C"), 5, replace = TRUE))
-# ) %>%
-#     as.data.frame() %>%
-#     set_rownames(paste("Sample", LETTERS[1:5])) %>%
-#     set_colnames(paste("Variable", letters[1:5])) %>%
-#     mutate(across(everything(), as.factor))
-# plot_heatmap(df)
+
+#' Heatmap#'
+#' Visualize numerical and categorical variables using a heatmap.
+#' Each row represents an observation and each column represents a variable.
+#' Numerical values are represented using a continuous color scale,
+#' while categorical values are represented using discrete colors.
+#'
+#' @details
+#' Numerical variables can optionally be normalized before plotting.
+#' Z-score normalization centers and scales each variable, while min-max
+#' normalization rescales values to the [0, 1] range.
+#'
+#' Categorical variables are automatically converted to factors.
+#' When numerical and categorical variables are mixed, the color scale
+#' is determined by the first column of `x`. Therefore, all columns should
+#' have the same data type.
+#'
+#' Variables can be sorted alphabetically, kept in their original order,
+#' or displayed according to a custom order.
+#'
+#' @inheritParams plot_violin
+#' @param x Data frame containing numerical or categorical variables.
+#'  Rows represent observations and columns represent variables.
+#'  Row names are used as observation labels.
+#' @param colour Character vector specifying the colors used to represent
+#'  values. For numerical variables, colors define the continuous gradient.
+#'  For categorical variables, each category is assigned a color.
+#'  If `NULL`, colors are selected automatically according to the data type.
+#' @param normalize Logical or character value specifying whether numerical
+#'  variables should be normalized. If `FALSE`, original values are displayed.
+#'  If `TRUE` or `"zscore"`, Z-score normalization is applied.
+#'  Any other non-`FALSE` value triggers min-max normalization.
+#' @param sort Logical or character vector specifying the order of variables.
+#'  If `TRUE`, columns are sorted alphabetically.
+#'  If `FALSE`, their original order is preserved.
+#'  Otherwise, the character vector specifies a custom column order.
+#'  Columns not included in the custom order are placed afterwards.
+#'
+#' @return A ggplot object.
+#'
+#' @examples
+#' library(tidyverse)
+#' library(magrittr)
+#' set.seed(123)
+#'
+#' # Numerical variables
+#' df <- replicate(5, runif(10, 1, 100)) %>%
+#'     t() %>%
+#'     as.data.frame() %>%
+#'     set_rownames(paste("Sample", LETTERS[1:5])) %>%
+#'     set_colnames(paste("Variable", letters[1:10]))
+#' plot_heatmap(df)
+#'
+#' # Categorical variables
+#' df <- replicate(5, sample(c("Yes", "No"), 10, replace = TRUE)) %>%
+#'     t() %>%
+#'     as.data.frame() %>%
+#'     set_rownames(paste("Sample", LETTERS[1:5])) %>%
+#'     set_colnames(paste("Variable", letters[1:10])) %>%
+#'     mutate(across(everything(), as.factor))
+#' plot_heatmap(df)
+#'
+#' # Mixed categorical variables
+#' df <- cbind(
+#'     replicate(3, sample(c("Yes", "No"), 5, replace = TRUE)),
+#'     replicate(2, sample(c("Level A", "Level B", "Level C"), 5, replace = TRUE))
+#' ) %>%
+#'     as.data.frame() %>%
+#'     set_rownames(paste("Sample", LETTERS[1:5])) %>%
+#'     set_colnames(paste("Variable", letters[1:5])) %>%
+#'     mutate(across(everything(), as.factor))
+#' plot_heatmap(df)
+#'
 #' @export
 plot_heatmap <- function(
         x,
